@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soft Decline | Nitzan Zetun</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg:             #F5F0EB;
+            --surface:        #FFFFFF;
+            --surface-2:      #F0EBE4;
+            --border:         #E0DAD2;
+            --border-strong:  #D0C8BE;
+            --text:           #1A1A1A;
+            --text-2:         #5A5550;
+            --muted:          #9A9490;
+            --accent:         #5C5F99;
+            --accent-dim:     rgba(92,95,153,0.08);
+            --accent-border:  rgba(92,95,153,0.22);
+            --app-blue:       #1F5BFF;
+            --app-red:        #E5484D;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 16px;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .wrap { max-width: 920px; margin: 0 auto; padding: 0 40px; }
+        .narrow { max-width: 660px; }
+
+        /* NAV (same as other case studies) */
+        nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+            height: 64px; padding: 0 40px;
+            display: flex; align-items: center; gap: 12px;
+            background: rgba(245,240,235,0.90);
+            backdrop-filter: blur(20px) saturate(120%);
+            -webkit-backdrop-filter: blur(20px) saturate(120%);
+            border-bottom: 1px solid var(--border);
+        }
+        .nav-back { font-size: 13px; color: var(--muted); text-decoration: none; display: flex; align-items: center; gap: 6px; transition: color 0.15s; }
+        .nav-back:hover { color: var(--text-2); }
+        .nav-dot { color: var(--border-strong); }
+        .nav-project { font-size: 14px; font-weight: 700; color: var(--text); letter-spacing: -0.02em; }
+
+        /* HEADER */
+        .project-header { padding-top: 128px; padding-bottom: 64px; }
+        .project-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 32px; }
+        .project-tag { font-size: 11px; color: var(--muted); background: var(--surface); border: 1px solid var(--border); border-radius: 100px; padding: 4px 11px; letter-spacing: 0.02em; }
+        .project-header h1 { font-size: clamp(36px, 6vw, 64px); font-weight: 800; letter-spacing: -0.04em; line-height: 1.05; margin-bottom: 24px; }
+        .project-opening { font-size: 18px; color: var(--text-2); line-height: 1.7; max-width: 620px; }
+
+        /* SECTIONS */
+        .section { padding: 72px 0; border-top: 1px solid var(--border); }
+        .section-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: var(--accent); margin-bottom: 18px; display: block; }
+        .section h2 { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 14px; }
+        .section p { font-size: 16px; color: var(--text-2); line-height: 1.8; margin-bottom: 14px; max-width: 620px; }
+        .section p:last-child { margin-bottom: 0; }
+        strong { color: var(--text); font-weight: 600; }
+
+        /* DEMO (toggle) */
+        .demo-grid { display: grid; grid-template-columns: 1fr 300px; gap: 72px; align-items: center; }
+        .score { margin-top: 32px; }
+        .score-num { font-size: 88px; font-weight: 800; letter-spacing: -0.05em; line-height: 1; font-variant-numeric: tabular-nums; transition: color .3s ease; }
+        .score-num.formal { color: var(--muted); }
+        .score-num.friendly { color: var(--accent); }
+        .score-label { font-size: 14px; color: var(--muted); margin-top: 8px; }
+        .demo-note { margin-top: 22px; font-size: 14px !important; color: var(--muted) !important; }
+
+        .phone-col { display: flex; flex-direction: column; align-items: center; gap: 22px; }
+        .phone { width: 280px; height: 560px; border-radius: 40px; background: #1A1A1A; padding: 10px; box-shadow: 0 30px 60px rgba(26,26,26,0.14); }
+        .screen { position: relative; height: 100%; border-radius: 31px; overflow: hidden; background: #F6F7F9; }
+        .notch { position: absolute; top: 9px; left: 50%; transform: translateX(-50%); width: 80px; height: 22px; border-radius: 20px; background: #1A1A1A; z-index: 3; }
+        .app { padding: 46px 16px 16px; }
+        .app-title { font-weight: 700; font-size: 15px; color: #111827; }
+        .app-sub { font-size: 12px; color: #6B7280; margin-bottom: 16px; }
+        .app-card { height: 60px; border-radius: 14px; background: #2B4FD8; margin-bottom: 10px; }
+        .app-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .app-tile { height: 54px; border-radius: 14px; background: #fff; }
+        .dim { position: absolute; inset: 0; background: rgba(17,24,39,0.42); display: flex; align-items: center; padding: 0 11px; }
+        .modal { width: 100%; background: #fff; border-radius: 20px; padding: 20px 16px 15px; text-align: center; transition: opacity .2s ease; }
+        .modal.swap { opacity: 0; }
+        .alert-icon { width: 30px; height: 30px; margin: 0 auto 10px; border-radius: 50%; border: 2.5px solid var(--app-red); color: var(--app-red); font-weight: 800; font-size: 15px; line-height: 25px; }
+        .modal h3 { font-size: 15px; font-weight: 700; color: #111827; margin-bottom: 6px; line-height: 1.3; }
+        .modal p { font-size: 12.5px !important; color: #4B5563 !important; line-height: 1.55 !important; margin-bottom: 14px !important; }
+        .fake-btn { background: var(--app-blue); color: #fff; font-size: 13px; font-weight: 600; border-radius: 100px; padding: 10px 14px; }
+
+        .toggle { display: inline-flex; background: var(--surface-2); border: 1px solid var(--border); border-radius: 100px; padding: 4px; position: relative; }
+        .toggle button { all: unset; cursor: pointer; position: relative; z-index: 1; width: 108px; text-align: center; padding: 9px 0; font-size: 14px; font-weight: 600; color: var(--muted); border-radius: 100px; transition: color .25s ease; }
+        .toggle button[aria-pressed="true"] { color: var(--text); }
+        .toggle button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+        .pill { position: absolute; top: 4px; left: 4px; width: 108px; height: calc(100% - 8px); background: var(--surface); border-radius: 100px; box-shadow: 0 1px 3px rgba(26,26,26,0.12); transition: transform .3s cubic-bezier(.2,.8,.2,1); }
+        .toggle[data-on="friendly"] .pill { transform: translateX(108px); }
+
+        /* TWIST */
+        .section .twist { font-size: clamp(30px, 4.4vw, 46px); font-weight: 800; color: var(--text); letter-spacing: -0.03em; line-height: 1.1; max-width: 700px; margin-bottom: 22px; }
+
+        /* 2x2 */
+        .matrix { display: grid; grid-template-columns: 180px 1fr 1fr; margin: 32px 0 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; max-width: 620px; }
+        .matrix > div { padding: 18px 20px; border-top: 1px solid var(--border); }
+        .matrix > div:nth-child(-n+3) { border-top: none; }
+        .matrix .head { font-size: 12px; font-weight: 600; color: var(--muted); }
+        .matrix .row-h { font-size: 14px; font-weight: 600; color: var(--text); }
+        .matrix .cell { font-size: 26px; font-weight: 800; letter-spacing: -0.03em; color: var(--text-2); font-variant-numeric: tabular-nums; }
+        .matrix .cell.win { color: var(--accent); background: var(--accent-dim); }
+        .matrix .cell small { display: block; font-size: 12px; font-weight: 500; letter-spacing: 0; color: var(--muted); margin-top: 2px; }
+        .matrix-note { font-size: 13px !important; color: var(--muted) !important; }
+
+        .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 36px; border-top: 1px solid var(--border); }
+        .fact { padding: 18px 16px 0 0; }
+        .fact-num { font-size: 26px; font-weight: 800; letter-spacing: -0.03em; }
+        .fact-lbl { font-size: 13px; color: var(--muted); line-height: 1.45; margin-top: 4px; }
+
+        .originals { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 40px; }
+        .originals figure { margin: 0; }
+        .originals img { width: 100%; aspect-ratio: 295 / 647; object-fit: cover; object-position: top; display: block; border-radius: 14px; border: 1px solid var(--border); background: var(--surface); }
+        .originals figcaption { font-size: 12px; color: var(--muted); margin-top: 8px; line-height: 1.4; }
+
+        /* TAKEAWAYS */
+        .points { margin-top: 28px; max-width: 660px; }
+        .point { padding: 22px 0; border-top: 1px solid var(--border); }
+        .point:last-child { border-bottom: 1px solid var(--border); }
+        .point h3 { font-size: 18px; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 6px; }
+        .point p { margin: 0; }
+
+        /* DETAILS */
+        details { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; max-width: 660px; margin-top: 8px; }
+        summary { cursor: pointer; list-style: none; padding: 20px 24px; font-weight: 600; font-size: 15px; display: flex; justify-content: space-between; align-items: center; }
+        summary::-webkit-details-marker { display: none; }
+        summary::after { content: "+"; font-size: 20px; font-weight: 400; color: var(--muted); }
+        details[open] summary::after { content: "−"; }
+        summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 14px; }
+        .stats { padding: 0 24px 22px; }
+        .stat-row { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-top: 1px solid var(--border); font-size: 14px; }
+        .stat-row span:first-child { color: var(--text-2); }
+        .stat-row span:last-child { font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+
+        /* FOOTER */
+        .credits { padding: 56px 0 24px; border-top: 1px solid var(--border); }
+        .credits p { font-size: 14px; color: var(--muted); line-height: 1.8; max-width: 660px; }
+        .credits strong { color: var(--text-2); font-weight: 600; }
+        footer { padding: 40px 0 60px; text-align: center; }
+        footer p { font-size: 14px; color: var(--muted); }
+        footer a { color: var(--text-2); text-decoration: none; border-bottom: 1px solid var(--border); transition: color 0.15s; }
+        footer a:hover { color: var(--text); }
+
+        @media (max-width: 760px) {
+            .wrap { padding: 0 16px; }
+            nav { padding: 0 16px; }
+            .project-header { padding-top: 104px; padding-bottom: 48px; }
+            .section { padding: 56px 0; }
+            .demo-grid { grid-template-columns: 1fr; gap: 32px; }
+            .score { margin-top: 20px; }
+            .score-num { font-size: 72px; }
+            .toggle { order: -1; }
+            .matrix { grid-template-columns: 1fr 1fr 1fr; }
+            .matrix > div { padding: 14px 12px; }
+            .matrix .cell { font-size: 22px; }
+            .facts { grid-template-columns: 1fr 1fr; }
+            .originals { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { transition: none !important; }
+            html { scroll-behavior: auto; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="index.html" class="nav-back">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M12 7H2M2 7l5-5M2 7l5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Back
+    </a>
+    <span class="nav-dot">·</span>
+    <span class="nav-project">Soft Decline</span>
+</nav>
+
+<section class="project-header">
+    <div class="wrap">
+        <h1>Soft Decline</h1>
+        <p class="project-opening">Money apps sound friendly until something fails. We tested what happens when they stay friendly.</p>
+    </div>
+</section>
+
+<!-- ROUND 1: PAYMENT -->
+<section class="section">
+    <div class="wrap demo-grid">
+        <div>
+            <span class="section-label">A failed payment</span>
+            <h2>Same failed payment. Different words.</h2>
+            <p>Flip the tone. Watch trust move. Everything else on the screen stayed the same.</p>
+            <div class="score">
+                <div class="score-num formal" data-score-for="pay">3.64</div>
+                <div class="score-label">Average trust, out of 7</div>
+            </div>
+        </div>
+        <div class="phone-col" data-demo="pay"></div>
+    </div>
+</section>
+
+<!-- TWIST -->
+<section class="section">
+    <div class="wrap">
+        <span class="section-label">The result</span>
+        <p class="twist">Plot twist: the &ldquo;oops&rdquo; won.</p>
+        <div class="narrow">
+            <p>Our hypothesis was simple. When money is involved, people want an app that sounds serious and precise. A friendly tone could feel careless at exactly the wrong moment.</p>
+            <p>The data said the opposite. In the payment error, the friendly message earned <strong>1.27 points more trust</strong> on a 7 point scale. That gap was statistically significant (p&nbsp;=&nbsp;.003).</p>
+        </div>
+    </div>
+</section>
+
+<!-- ROUND 2: CONNECTION -->
+<section class="section">
+    <div class="wrap demo-grid">
+        <div>
+            <span class="section-label">A connection error</span>
+            <h2>Now take the money out.</h2>
+            <p>Here the error had nothing to do with a payment. The internet just dropped.</p>
+            <div class="score">
+                <div class="score-num formal" data-score-for="net">4.24</div>
+                <div class="score-label">Average trust, out of 7</div>
+            </div>
+            <p class="demo-note">Basically a tie. Tone only mattered when money did.</p>
+        </div>
+        <div class="phone-col" data-demo="net"></div>
+    </div>
+</section>
+
+<!-- EXPERIMENT -->
+<section class="section">
+    <div class="wrap">
+        <span class="section-label">The experiment</span>
+        <h2>Four screens. Two variables. One question.</h2>
+        <div class="narrow">
+            <p>We built a banking app screen in Figma and created four versions of one error message: a payment error or a connection error, written in a formal or a friendly tone. The layout, the app and the design stayed identical. Only the message changed.</p>
+            <p>60 participants were randomly assigned to one version each. Right after seeing it, they answered a 12 item trust questionnaire about the app.</p>
+        </div>
+
+        <div class="matrix" role="table" aria-label="Average trust by error type and tone">
+            <div class="head" role="columnheader"></div>
+            <div class="head" role="columnheader">Formal</div>
+            <div class="head" role="columnheader">Friendly</div>
+            <div class="row-h" role="rowheader">Payment error</div>
+            <div class="cell" role="cell">3.64</div>
+            <div class="cell win" role="cell">4.91<small>Highest trust</small></div>
+            <div class="row-h" role="rowheader">Connection error</div>
+            <div class="cell" role="cell">4.24</div>
+            <div class="cell" role="cell">4.10</div>
+        </div>
+        <p class="matrix-note">Average trust on a 1 to 7 scale, 15 participants per cell.</p>
+
+        <div class="facts">
+            <div class="fact"><div class="fact-num">60</div><div class="fact-lbl">participants</div></div>
+            <div class="fact"><div class="fact-num">2×2</div><div class="fact-lbl">between subjects design</div></div>
+            <div class="fact"><div class="fact-num">12</div><div class="fact-lbl">item Trust in Automation scale</div></div>
+            <div class="fact"><div class="fact-num">10 min</div><div class="fact-lbl">online, in Qualtrics</div></div>
+        </div>
+
+        <div class="originals">
+            <figure><img src="softdecline-payment-formal.png" alt="Original Hebrew screen: payment error, formal tone"><figcaption>Payment error, formal</figcaption></figure>
+            <figure><img src="softdecline-payment-friendly.png" alt="Original Hebrew screen: payment error, friendly tone"><figcaption>Payment error, friendly</figcaption></figure>
+            <figure><img src="softdecline-connection-formal.png" alt="Original Hebrew screen: connection error, formal tone"><figcaption>Connection error, formal</figcaption></figure>
+            <figure><img src="softdecline-connection-friendly.png" alt="Original Hebrew screen: connection error, friendly tone"><figcaption>Connection error, friendly</figcaption></figure>
+        </div>
+        <p class="matrix-note" style="margin-top:12px">The original screens, in Hebrew, as participants saw them.</p>
+    </div>
+</section>
+
+<!-- FINTECH -->
+<section class="section">
+    <div class="wrap">
+        <span class="section-label">Why it matters for fintech</span>
+        <h2>Your error screen is a trust screen.</h2>
+        <div class="points">
+            <div class="point">
+                <h3>Professional isn't the same as formal.</h3>
+                <p>Both payment messages said the same thing: the action failed and no money was charged. People may judge competence by how clear and calm the message is, not by how stiff it sounds.</p>
+            </div>
+            <div class="point">
+                <h3>High stakes moments need warmth, not distance.</h3>
+                <p>A failed payment creates worry. The friendly version earned more trust right at that moment, when a formal tone could make the problem feel bigger.</p>
+            </div>
+            <div class="point">
+                <h3>Tone is a setting, not a constant.</h3>
+                <p>A product can keep one brand voice and still adjust how formal it sounds to the risk of the moment. In a low stakes error, tone barely moved trust. In a payment error, it did.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- NEXT -->
+<section class="section">
+    <div class="wrap"><div class="narrow">
+        <span class="section-label">What I'd test next</span>
+        <h2>Where this study stops.</h2>
+        <p><strong>Real stakes.</strong> Participants saw a simulated screen. A real failed payment, with real money, would likely feel different.</p>
+        <p><strong>Behavior, not just opinion.</strong> Measure whether people actually retry the payment or leave the app.</p>
+        <p><strong>More than one phrasing.</strong> Each tone was tested with a single message. The button labels also differed between versions. Several phrasings per tone would show whether the effect holds.</p>
+        <p><strong>A manipulation check.</strong> Ask participants how formal or friendly the message felt, to confirm they read the tone as intended.</p>
+    </div></div>
+</section>
+
+<!-- NUMBERS -->
+<section class="section">
+    <div class="wrap">
+        <span class="section-label">For the stats curious</span>
+        <details>
+            <summary>The full analysis</summary>
+            <div class="stats">
+                <div class="stat-row"><span>Scale reliability</span><span>Cronbach's α = .937</span></div>
+                <div class="stat-row"><span>Equal variances (Levene)</span><span>F(3, 56) = 1.12, p = .347</span></div>
+                <div class="stat-row"><span>Main effect of error type</span><span>F(1, 56) = 0.13, p = .718</span></div>
+                <div class="stat-row"><span>Main effect of tone</span><span>F(1, 56) = 3.72, p = .059</span></div>
+                <div class="stat-row"><span>Interaction, error type × tone</span><span>F(1, 56) = 5.79, p = .019, ηp² = .094</span></div>
+                <div class="stat-row"><span>Payment error, friendly vs formal</span><span>MD = 1.26, p = .003</span></div>
+                <div class="stat-row"><span>Connection error, friendly vs formal</span><span>MD = −0.14, p = .737</span></div>
+                <div class="stat-row"><span>Comparisons corrected with</span><span>Bonferroni</span></div>
+            </div>
+        </details>
+    </div>
+</section>
+
+<section class="credits">
+    <div class="wrap">
+        <p>This study was conducted as an academic research project and as the final project of the UX specialization within the Psychology degree program at The Academic College of Tel Aviv Yaffo, as part of the course <strong>The Human Experience</strong>, under the supervision of <strong>Dr. Ofer Moner</strong>.<br>
+        Co-researcher: <strong>Gal Kropman</strong>. Final grade: <strong>98</strong>.</p>
+    </div>
+</section>
+
+<footer>
+    <div class="wrap">
+        <p><a href="index.html">← Back to all projects</a></p>
+    </div>
+</footer>
+
+<template id="phoneTpl">
+    <div class="phone">
+        <div class="screen">
+            <div class="notch"></div>
+            <div class="app" aria-hidden="true">
+                <div class="app-title">My account</div>
+                <div class="app-sub">Hi, Daniel</div>
+                <div class="app-card"></div>
+                <div class="app-row"><div class="app-tile"></div><div class="app-tile"></div></div>
+            </div>
+            <div class="dim">
+                <div class="modal" aria-live="polite">
+                    <div class="alert-icon">!</div>
+                    <h3></h3>
+                    <p></p>
+                    <div class="fake-btn"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="toggle" data-on="formal" role="group" aria-label="Message tone">
+        <span class="pill"></span>
+        <button data-tone="formal" aria-pressed="true">Formal</button>
+        <button data-tone="friendly" aria-pressed="false">Friendly</button>
+    </div>
+</template>
+
+<script>
+    const DEMOS = {
+        pay: {
+            formal: {
+                title: 'Unable to complete the action',
+                body: 'The financial action was not completed at this time. No charge was made to your account. Please review the action details and try again in a few minutes.',
+                btn: 'Return to previous screen',
+                score: 3.64
+            },
+            friendly: {
+                title: 'Oops, something stopped the action',
+                body: "We couldn't complete the action right now, but don't worry, you weren't charged. Check the details and try again in a few minutes.",
+                btn: "Let's try again",
+                score: 4.91
+            }
+        },
+        net: {
+            formal: {
+                title: 'A communication error occurred',
+                body: 'Unable to connect to the server at this time. Please check your internet connection and try again in a few minutes.',
+                btn: 'Try again',
+                score: 4.24
+            },
+            friendly: {
+                title: 'Looks like the connection got a little stuck',
+                body: "We can't connect right now. It's worth checking your internet and trying again in a moment.",
+                btn: 'Try again',
+                score: 4.10
+            }
+        }
+    };
+
+    const tpl = document.getElementById('phoneTpl');
+
+    document.querySelectorAll('[data-demo]').forEach(col => {
+        const key = col.dataset.demo;
+        const data = DEMOS[key];
+        col.appendChild(tpl.content.cloneNode(true));
+
+        const modal = col.querySelector('.modal');
+        const toggle = col.querySelector('.toggle');
+        const num = document.querySelector('[data-score-for="' + key + '"]');
+        let current = 'formal';
+
+        function render(tone) {
+            const m = data[tone];
+            modal.querySelector('h3').textContent = m.title;
+            modal.querySelector('p').textContent = m.body;
+            modal.querySelector('.fake-btn').textContent = m.btn;
+        }
+
+        function animateNum(from, to) {
+            const start = performance.now(), dur = 500;
+            function step(t) {
+                const p = Math.min((t - start) / dur, 1);
+                num.textContent = (from + (to - from) * (1 - Math.pow(1 - p, 3))).toFixed(2);
+                if (p < 1) requestAnimationFrame(step);
+            }
+            requestAnimationFrame(step);
+        }
+
+        toggle.querySelectorAll('button').forEach(b => {
+            b.addEventListener('click', () => {
+                const tone = b.dataset.tone;
+                if (tone === current) return;
+                toggle.dataset.on = tone;
+                toggle.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+                modal.classList.add('swap');
+                setTimeout(() => { render(tone); modal.classList.remove('swap'); }, 200);
+                num.className = 'score-num ' + tone;
+                animateNum(data[current].score, data[tone].score);
+                current = tone;
+            });
+        });
+
+        render('formal');
+    });
+</script>
+
+</body>
+</html>
